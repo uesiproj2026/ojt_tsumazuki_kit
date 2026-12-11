@@ -1,0 +1,15 @@
+[browser]
+# 利用状況の送信を止める（記録はこのPCの中だけで扱う）
+gatherUsageStats = false
+
+[server]
+# 同じPCからだけ開けるようにする
+address = "localhost"
+
+[client]
+# 右上のメニューを最小限にする（Deployボタンを出さない）
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#2E4A7D"

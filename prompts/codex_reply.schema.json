@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "message": {"type": "string"},
+    "draft_json": {"type": ["string", "null"]}
+  },
+  "required": ["message", "draft_json"],
+  "additionalProperties": false
+}

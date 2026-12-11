@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ojt-tsumazuki-kit:ojt-record-draft:v1",
+  "title": "OjtRecordDraft",
+  "description": "AIとの対話で作る、1回のOJTで見られた1つのつまずきの記録（下書き）。誰のつまずきかは記録しない。記録IDは登録時に自動で付き、日付を省くと登録した日になる。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "step_id",
+    "difficulty_point",
+    "coaching_steps",
+    "proficiency_level",
+    "next_check",
+    "improvement_signs"
+  ],
+  "properties": {
+    "kind": { "type": "string", "const": "ojt_record_draft" },
+    "schema_version": { "type": "string", "const": "1.0" },
+    "record_date": {
+      "type": "string",
+      "format": "date",
+      "description": "OJTを行った日（任意）。省略すると登録した日になる。"
+    },
+    "step_id": {
+      "type": "string",
+      "description": "登録済みの工程ID。",
+      "pattern": "^P-[A-Z0-9]{2,12}-S[0-9]{2}$"
+    },
+    "stumble_id": {
+      "type": "string",
+      "description": "つまずきマップに同じつまずきが既にあれば、そのID。なければ省略する。",
+      "pattern": "^SP-[A-Z0-9]{6}$"
+    },
+    "difficulty_point": {
+      "type": "string",
+      "description": "OJT中に観察した、具体的な1つのつまずき。誰のつまずきか、態度・性格の評価は書かない。",
+      "minLength": 1,
+      "maxLength": 400
+    },
+    "coaching_steps": {
+      "type": "array",
+      "description": "先輩が実際に行った働きかけを、他の人も再現できるよう実施順に書く。",
+      "minItems": 1,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+    },
+    "proficiency_level": {
+      "type": "integer",
+      "enum": [0, 1, 2, 3],
+      "description": "働きかけのあとの作業の状態。0=説明を受けても次の操作を選べず作業が進まなかった。1=先輩が手順や次の操作を示せば完了できた。2=自分で着手して完了したが、手順の抜けや確認漏れがあった（軽い入力ミスは除く）。3=手順と判断の理由を示しながら、自分で完了できた。"
+    },
+    "next_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task", "success_criterion"],
+      "properties": {
+        "task": {
+          "type": "string",
+          "description": "次回のOJTで確認する課題。",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "success_criterion": {
+          "type": "string",
+          "description": "何ができれば合格とするか。観察可能な条件で書く。",
+          "minLength": 1,
+          "maxLength": 250
+        }
+      }
+    },
+    "improvement_signs": {
+      "type": "array",
+      "description": "OJT中に実際に観察した改善の兆候。なければ空配列。",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# 事業者のデータ（リポジトリには入れない）
+data/
+inbox/
+drafts/
+processed/
+failed/
+
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# ローカルの実行環境と個人設定
+.venv/
+.DS_Store
+.env
+.env.*
+.streamlit/secrets.toml

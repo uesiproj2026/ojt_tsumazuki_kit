@@ -1,0 +1,19 @@
+{
+  "kind": "ojt_record_draft",
+  "schema_version": "1.0",
+  "step_id": "P-OPEN-S04",
+  "stumble_id": "SP-Q6PL5V",
+  "difficulty_point": "試飲メモに香りと酸味は書けたが、苦味と後味は「普通」とだけ書いていた。",
+  "coaching_steps": [
+    "苦味だけに絞って、昨日の試飲メモと比べてもらった。",
+    "「強い・弱い・同じ」のどれかで言い直してもらった。"
+  ],
+  "proficiency_level": 2,
+  "next_check": {
+    "task": "次の試飲で、4項目すべてについて試飲メモを書く。",
+    "success_criterion": "4項目それぞれに、「普通」以外の具体的な言葉を書ける。"
+  },
+  "improvement_signs": [
+    "香りと酸味は、声かけなしで具体的に書けた。"
+  ]
+}

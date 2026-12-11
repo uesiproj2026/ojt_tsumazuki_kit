@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ojt-tsumazuki-kit:stumble-point:v1",
+  "title": "StumblePoint",
+  "description": "工程ごとの典型的なつまずき1つと、その立て直し方。つまずきマップの1項目になる。個人を特定する情報は含めない。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "step_id",
+    "observed_behavior",
+    "impact",
+    "hypotheses",
+    "check_question",
+    "mentor_prompts",
+    "coaching_steps",
+    "success_criterion",
+    "source"
+  ],
+  "properties": {
+    "kind": { "type": "string", "const": "stumble_point" },
+    "schema_version": { "type": "string", "const": "1.0" },
+    "stumble_id": {
+      "type": "string",
+      "description": "登録スクリプトが自動で付ける。AIは出力しない。",
+      "pattern": "^SP-[A-Z0-9]{6}$"
+    },
+    "step_id": {
+      "type": "string",
+      "description": "登録済みの工程ID。登録スクリプトの list-steps で確認する。",
+      "pattern": "^P-[A-Z0-9]{2,12}-S[0-9]{2}$"
+    },
+    "observed_behavior": {
+      "type": "string",
+      "description": "実際に見られたつまずきを、観察できる行動として1つだけ書く。性格や態度の評価は書かない。",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "impact": {
+      "type": "string",
+      "description": "放置したときに何に影響するか。",
+      "enum": ["品質", "衛生", "金銭", "接客", "安全", "その他"]
+    },
+    "hypotheses": {
+      "type": "array",
+      "description": "想定される原因（仮説）。断定しない。分からなければ空配列。",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 150 }
+    },
+    "check_question": {
+      "type": "string",
+      "description": "つまずく前に新人へ投げる確認の問い。",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "mentor_prompts": {
+      "type": "array",
+      "description": "つまずいたときに先輩がかける一言。答えを言わず、気づかせる言い方にする。",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 100 }
+    },
+    "coaching_steps": {
+      "type": "array",
+      "description": "実際に効果があった立て直しの手順。実施順に1〜5件。",
+      "minItems": 1,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 150 }
+    },
+    "success_criterion": {
+      "type": "string",
+      "description": "このつまずきを乗り越えたと判定できる、観察可能な条件。",
+      "minLength": 1,
+      "maxLength": 150
+    },
+    "source": {
+      "type": "string",
+      "description": "どこから分かったつまずきか。",
+      "enum": ["事業者の聞き取り", "OJT記録の集約"]
+    }
+  }
+}

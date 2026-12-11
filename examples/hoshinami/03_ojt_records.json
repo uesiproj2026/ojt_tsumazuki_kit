@@ -1,0 +1,257 @@
+[
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261002-KR4M7A",
+    "record_date": "2026-10-02",
+    "step_id": "P-OPEN-S03",
+    "stumble_id": "SP-K7RM2Q",
+    "difficulty_point": "湯温を測らずに、沸騰直後のお湯で抽出を始めていた。",
+    "coaching_steps": [
+      "手順書に書かれた湯温の基準を読み上げてもらった。",
+      "温度計で湯温を測ってもらった。",
+      "基準の範囲に下がってから抽出してもらった。"
+    ],
+    "proficiency_level": 1,
+    "next_check": {
+      "task": "翌営業日の開店準備で、お湯の準備から最初の1杯までを一人で行う。",
+      "success_criterion": "声かけなしで湯温を測り、基準の範囲で抽出を始められる。"
+    },
+    "improvement_signs": [
+      "2杯目は、自分から温度計を手に取った。"
+    ]
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261003-PX8N2C",
+    "record_date": "2026-10-03",
+    "step_id": "P-OPEN-S03",
+    "stumble_id": "SP-K7RM2Q",
+    "difficulty_point": "前回の確認課題：湯温を測らずに沸騰直後のお湯で抽出を始めていたつまずきについて、お湯の準備から最初の1杯までを一人で行ってもらい確認した。",
+    "coaching_steps": [
+      "最初から最後まで、声をかけずに見守った。",
+      "終わったあとに、湯温を測った理由を説明してもらった。"
+    ],
+    "proficiency_level": 3,
+    "next_check": {
+      "task": "季節の豆でも、同じ手順で抽出する。",
+      "success_criterion": "豆が変わっても、湯温を測ってから抽出を始められる。"
+    },
+    "improvement_signs": [
+      "声かけなしで湯温を測り、基準の範囲で抽出を始めた。",
+      "「沸騰直後だと苦味が強く出るため」と理由を説明できた。"
+    ]
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261003-HW3Q9D",
+    "record_date": "2026-10-03",
+    "step_id": "P-OPEN-S06",
+    "stumble_id": "SP-M3CJ7Y",
+    "difficulty_point": "釣り銭を金種ごとに数えず、合計額だけを確かめていた。",
+    "coaching_steps": [
+      "レジ点検票の金種欄を、上から指でたどってもらった。",
+      "金種ごとに数えて、枚数を書いてもらった。",
+      "最後に合計を準備金の額と照らし合わせてもらった。"
+    ],
+    "proficiency_level": 1,
+    "next_check": {
+      "task": "次のシフトで、レジ点検票を一人で埋める。",
+      "success_criterion": "金種別の欄をすべて埋めてから、合計を確認できる。"
+    },
+    "improvement_signs": []
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261009-ZT6R4E",
+    "record_date": "2026-10-09",
+    "step_id": "P-OPEN-S06",
+    "stumble_id": "SP-M3CJ7Y",
+    "difficulty_point": "レジ点検票を一人で埋めたが、500円玉の欄を飛ばしたまま合計を確認していた。",
+    "coaching_steps": [
+      "空欄があることだけを伝え、どこかは本人に探してもらった。",
+      "見つけた欄を数え直して、書いてもらった。"
+    ],
+    "proficiency_level": 2,
+    "next_check": {
+      "task": "次のシフトで、レジ点検票を一人で埋め、最後に空欄がないかを確かめる。",
+      "success_criterion": "空欄がない状態で合計を確認できる。"
+    },
+    "improvement_signs": [
+      "金種ごとに数える手順は、声かけなしで行えた。"
+    ]
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261006-LC2V8F",
+    "record_date": "2026-10-06",
+    "step_id": "P-OPEN-S03",
+    "stumble_id": "SP-K7RM2Q",
+    "difficulty_point": "湯温は自分で測ったが、94℃のまま抽出を始めていた。",
+    "coaching_steps": [
+      "測った温度と、手順書の基準を並べて読んでもらった。",
+      "基準に入るまで待ってから抽出してもらった。"
+    ],
+    "proficiency_level": 2,
+    "next_check": {
+      "task": "翌営業日の開店準備で、最初の1杯を一人で抽出する。",
+      "success_criterion": "測った湯温が基準に入っているかを確かめてから、抽出を始められる。"
+    },
+    "improvement_signs": [
+      "基準を読んだあとは、自分で湯温が下がるのを待てた。"
+    ]
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261006-NB5K3G",
+    "record_date": "2026-10-06",
+    "step_id": "P-OPEN-S02",
+    "stumble_id": "SP-B9DX3F",
+    "difficulty_point": "焙煎日を見ずに、手前にあった新しい袋から開けていた。",
+    "coaching_steps": [
+      "焙煎日ラベルの位置を一緒に確認した。",
+      "2つの袋の焙煎日を読み上げてもらった。",
+      "焙煎日の古い順に並べ替えてもらった。"
+    ],
+    "proficiency_level": 1,
+    "next_check": {
+      "task": "次の開店準備で、豆の袋を出して並べるところまでを一人で行う。",
+      "success_criterion": "袋を開ける前に焙煎日を読み、古い順に並べられる。"
+    },
+    "improvement_signs": [
+      "並べ替えたあと、季節の豆の袋も自分から焙煎日を確かめた。"
+    ]
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261010-RD7P2H",
+    "record_date": "2026-10-10",
+    "step_id": "P-OPEN-S04",
+    "stumble_id": "SP-Q6PL5V",
+    "difficulty_point": "試飲で「いつもと同じ」と言うだけで、香り・酸味・苦味・後味を言葉にしていなかった。",
+    "coaching_steps": [
+      "4項目を1つずつ順に確かめてもらった。",
+      "酸味だけを「強い・弱い・同じ」で答えてもらった。",
+      "その答えを試飲メモに1行で書いてもらった。"
+    ],
+    "proficiency_level": 1,
+    "next_check": {
+      "task": "次の試飲で、香りと酸味の2項目について試飲メモを書く。",
+      "success_criterion": "2項目それぞれに、「強い・弱い・同じ」と具体的な一言を書ける。"
+    },
+    "improvement_signs": [
+      "酸味について「昨日より少し弱い」と言えた。"
+    ]
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261016-VJ4X6K",
+    "record_date": "2026-10-16",
+    "step_id": "P-OPEN-S07",
+    "stumble_id": "SP-H8VN4T",
+    "difficulty_point": "AIの文案を在庫と照らし合わせたが、季節のスコーンの品切れに気づかず黒板に書いていた。",
+    "coaching_steps": [
+      "文案に出てくる商品名に、本人に印をつけてもらった。",
+      "ショーケースを一緒に見て、印の商品を1つずつ確かめてもらった。"
+    ],
+    "proficiency_level": 2,
+    "next_check": {
+      "task": "次の開店準備で、黒板を一人で書く。",
+      "success_criterion": "文案のすべての商品に印をつけ、ショーケースと棚で確かめてから書ける。"
+    },
+    "improvement_signs": [
+      "照らし合わせの手順そのものは、声かけなしで始めた。"
+    ]
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261013-MF9T3L",
+    "record_date": "2026-10-13",
+    "step_id": "P-OPEN-S03",
+    "stumble_id": "SP-W4HT8N",
+    "difficulty_point": "ペーパーフィルターを湯通しせずに、豆を入れて抽出していた。",
+    "coaching_steps": [
+      "湯通しの目的を2つ伝えた。",
+      "湯通ししたフィルターと、していないフィルターのにおいを比べてもらった。",
+      "次の1杯から、湯通しを先に行ってもらった。"
+    ],
+    "proficiency_level": 1,
+    "next_check": {
+      "task": "次の開店準備で、器具の準備を一人で行う。",
+      "success_criterion": "豆を入れる前に、湯通しと湯捨てを自分から行える。"
+    },
+    "improvement_signs": []
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261014-QA2W7M",
+    "record_date": "2026-10-14",
+    "step_id": "P-OPEN-S03",
+    "stumble_id": "SP-K7RM2Q",
+    "difficulty_point": "湯通しは自分から行ったが、湯温を測らずに沸騰直後のお湯で抽出を始めていた。",
+    "coaching_steps": [
+      "手順書に書かれた湯温の基準を読み上げてもらった。",
+      "温度計で湯温を測ってもらった。",
+      "基準の範囲に下がってから抽出してもらった。"
+    ],
+    "proficiency_level": 1,
+    "next_check": {
+      "task": "次の開店準備で、お湯の準備から最初の1杯までを一人で行う。",
+      "success_criterion": "声かけなしで湯温を測り、基準の範囲で抽出を始められる。"
+    },
+    "improvement_signs": [
+      "前回の確認課題だった湯通しは、声かけなしでできた。"
+    ]
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261017-GH8B5N",
+    "record_date": "2026-10-17",
+    "step_id": "P-OPEN-S07",
+    "difficulty_point": "AIへの依頼に今日の豆とスコーンの名前を入れず、店に合わない一般的な文案になっていた。",
+    "coaching_steps": [
+      "チェック表の、今日の豆とスコーンの欄を読み上げてもらった。",
+      "その名前を入れて、AIにもう一度依頼してもらった。",
+      "2つの文案を並べて、違いを言ってもらった。"
+    ],
+    "proficiency_level": 1,
+    "next_check": {
+      "task": "次の開店準備で、AIへの依頼から黒板の文案づくりまでを一人で行う。",
+      "success_criterion": "依頼文に今日の豆とスコーンの名前を入れてから、AIに依頼できる。"
+    },
+    "improvement_signs": [
+      "2回目の文案と1回目の違いを、自分の言葉で説明できた。"
+    ]
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261020-PS3D6Q",
+    "record_date": "2026-10-20",
+    "step_id": "P-OPEN-S05",
+    "stumble_id": "SP-T2GZ9K",
+    "difficulty_point": "スコーンを並べたあと、焼き上がり時刻のカードを置き忘れていた。チェック表を見て、途中で自分から気づいた。",
+    "coaching_steps": [
+      "気づいた時点で、カードの2つの目的を伝えた。",
+      "チェック表の該当欄にチェックしてもらった。"
+    ],
+    "proficiency_level": 2,
+    "next_check": {
+      "task": "次の開店準備で、スコーンの陳列を一人で行う。",
+      "success_criterion": "スコーンを並べた直後に、自分からカードを置ける。"
+    },
+    "improvement_signs": [
+      "チェック表を見返して、置き忘れに自分で気づいた。"
+    ]
+  }
+]

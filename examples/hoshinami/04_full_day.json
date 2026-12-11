@@ -1,0 +1,1253 @@
+[
+  {
+    "kind": "procedure",
+    "schema_version": "1.0",
+    "procedure_id": "P-CLOSE",
+    "name": "戸締りの確認",
+    "purpose": "電気・旗・カーテン・電話の転送・施錠・終業報告がすべて済み、お店を無人にしても安全な状態で退店できていること。",
+    "version": 1,
+    "timing": "閉店時刻のあと、店長が指定した人が行う",
+    "inputs": [
+      "店の鍵",
+      "電話の転送設定のやり方を書いたメモ",
+      "確認用のチェック表"
+    ],
+    "outputs": [
+      "トイレと廊下の電気が消えている",
+      "外に出している旗が閉じてある",
+      "カーテンが閉まっている",
+      "電話が店長に転送されている",
+      "店の鍵が完全に施錠されている",
+      "店長に終業報告が送られている"
+    ],
+    "steps": [
+      {
+        "step_id": "P-CLOSE-S01",
+        "order": 1,
+        "title": "トイレと廊下の電気を消す",
+        "actions": [
+          "トイレと廊下を目で見て声をかけ、人がいないか確かめる",
+          "トイレと廊下の電気を消す",
+          "チェック表に記入する"
+        ],
+        "decision_criteria": [
+          "確かめたときに人がいた場合（返事があった・姿が見えた）は、店長に連絡する"
+        ],
+        "done_criterion": "トイレと廊下に人がおらず、両方の電気が消えている"
+      },
+      {
+        "step_id": "P-CLOSE-S02",
+        "order": 2,
+        "title": "外の旗を閉じる",
+        "actions": [
+          "旗をポールから外す",
+          "旗をたたむ",
+          "店の入り口にある旗入れにしまう",
+          "チェック表に記入する"
+        ],
+        "done_criterion": "旗がたたまれて、店の入り口の旗入れに入っている"
+      },
+      {
+        "step_id": "P-CLOSE-S03",
+        "order": 3,
+        "title": "カーテンを閉める",
+        "actions": [
+          "窓側のカーテンをすべて閉める",
+          "チェック表に記入する"
+        ],
+        "done_criterion": "窓側のカーテンがすべて閉まり、外から店内が見えない"
+      },
+      {
+        "step_id": "P-CLOSE-S04",
+        "order": 4,
+        "title": "電話を店長に転送する",
+        "actions": [
+          "電話機で転送の操作をする",
+          "転送中の表示が出たか確かめる",
+          "チェック表に記入する"
+        ],
+        "done_criterion": "電話機に転送中の表示が出ている"
+      },
+      {
+        "step_id": "P-CLOSE-S05",
+        "order": 5,
+        "title": "店の鍵を施錠する",
+        "actions": [
+          "店の外に出る",
+          "入口の鍵をかける",
+          "ドアを引いて開かないか確かめる",
+          "チェック表に記入する"
+        ],
+        "done_criterion": "入口のドアを引いても開かない",
+        "cautions": [
+          "鍵が見当たらない・無くした場合は、すぐに店長に連絡する"
+        ]
+      },
+      {
+        "step_id": "P-CLOSE-S06",
+        "order": 6,
+        "title": "店長に終業報告する",
+        "actions": [
+          "AIにチェック表の内容を渡して、終業報告の文面を作らせる",
+          "文面にチェック表の5項目がすべて入っているか確かめる",
+          "店長にLINEで送る"
+        ],
+        "done_criterion": "5項目が入った終業報告が、店長にLINEで送信されている",
+        "ai_assist": {
+          "task": "チェック表の記入内容から、店長への終業報告の文面を作る",
+          "input": "チェック表の記入内容",
+          "output": "店長への終業報告の文面",
+          "human_check": "チェック表の5項目がすべて文面に入っているか"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "procedure",
+    "schema_version": "1.0",
+    "procedure_id": "P-STOCK",
+    "name": "納品・保管と翌日のスコーン仕込み",
+    "purpose": "豆・乳製品・製菓材料の状態を確かめ、翌日の開店準備に使える生地を引き渡す。",
+    "version": 1,
+    "timing": "納品時・営業の合間",
+    "inputs": [
+      "発注控え",
+      "納品票",
+      "商品ラベル",
+      "仕込み表",
+      "計量器",
+      "保存容器"
+    ],
+    "outputs": [
+      "照合済みの在庫",
+      "仕込み日と使用期限を表示した生地"
+    ],
+    "steps": [
+      {
+        "step_id": "P-STOCK-S01",
+        "order": 1,
+        "title": "納品の照合",
+        "actions": [
+          "発注控えと届いた品名・数量を照合する。",
+          "包装・期限・店の受入基準を確かめて記入する。"
+        ],
+        "decision_criteria": [
+          "破損や基準外の品は通常在庫から分け、受入可否を店主に確認する。"
+        ],
+        "done_criterion": "品目ごとの受入結果と保留品が区別できる。"
+      },
+      {
+        "step_id": "P-STOCK-S02",
+        "order": 2,
+        "title": "仕分けと先入れ",
+        "actions": [
+          "表示で保管場所を確かめる。",
+          "同じ品の期限を比較し、先に使うものを手前に置く。"
+        ],
+        "decision_criteria": [
+          "期限表示が読めない品は使用を保留する。"
+        ],
+        "done_criterion": "保管場所ごとに使用順と期限が見える。"
+      },
+      {
+        "step_id": "P-STOCK-S03",
+        "order": 3,
+        "title": "生地の計量と仕込み",
+        "actions": [
+          "仕込み表の種類と予定個数を読む。",
+          "材料を個別に量って照合し、レシピどおりに生地をまとめる。"
+        ],
+        "decision_criteria": [
+          "量が合わなければ混ぜる前に量り直す。"
+        ],
+        "done_criterion": "材料別の確認欄と仕込み個数がそろっている。"
+      },
+      {
+        "step_id": "P-STOCK-S04",
+        "order": 4,
+        "title": "ラベルと冷蔵引き渡し",
+        "actions": [
+          "容器に種類・仕込み日・店で定めた使用期限を記す。",
+          "指定の冷蔵場所に収め、翌日用の個数を仕込み表に記す。"
+        ],
+        "decision_criteria": [
+          "日付の根拠が不明な生地は使用を保留して店主に確認する。"
+        ],
+        "done_criterion": "容器表示と翌日の仕込み表を照合できる。"
+      }
+    ]
+  },
+  {
+    "kind": "procedure",
+    "schema_version": "1.0",
+    "procedure_id": "P-ORDER",
+    "name": "入店案内と注文受付",
+    "purpose": "空いている席を案内し、豆・個数・希望を伝票で厨房に引き継ぐ。",
+    "version": 1,
+    "timing": "来店から注文確定まで",
+    "inputs": [
+      "座席図",
+      "メニュー",
+      "在庫表",
+      "原材料表",
+      "注文伝票"
+    ],
+    "outputs": [
+      "卓番号と内容を復唱した伝票",
+      "厨房の受付確認"
+    ],
+    "steps": [
+      {
+        "step_id": "P-ORDER-S01",
+        "order": 1,
+        "title": "着席の案内",
+        "actions": [
+          "人数を聞き、座席図と客席を見比べる。",
+          "片付けが済んだ席へ案内し、卓番号を伝票に記す。"
+        ],
+        "decision_criteria": [
+          "未清掃の卓は案内可能に戻さない。"
+        ],
+        "done_criterion": "案内した卓と伝票の卓番号が一致している。"
+      },
+      {
+        "step_id": "P-ORDER-S02",
+        "order": 2,
+        "title": "商品と原材料の問い合わせ",
+        "actions": [
+          "本日の豆とスコーンの在庫を見て案内する。",
+          "原材料の質問には現品の表示と当日の原材料表を照合し、責任者に確認する。"
+        ],
+        "decision_criteria": [
+          "原材料や調理中の接触が不明な場合は安全を約束せず、確認できるまで注文を保留する。"
+        ],
+        "done_criterion": "確認した商品を案内し、未確認の問い合わせは責任者が引き継いでいる。"
+      },
+      {
+        "step_id": "P-ORDER-S03",
+        "order": 3,
+        "title": "注文の復唱と厨房への送信",
+        "actions": [
+          "卓番号・豆の種類・個数・希望を伝票に記す。",
+          "内容を復唱して訂正を反映し、厨房の受付を確かめる。"
+        ],
+        "decision_criteria": [
+          "訂正は厨房に変更内容を知らせ、旧伝票で作業が進んでいないか確認する。"
+        ],
+        "done_criterion": "客席で確認した内容が厨房の有効な伝票と一致する。"
+      }
+    ]
+  },
+  {
+    "kind": "procedure",
+    "schema_version": "1.0",
+    "procedure_id": "P-BREW",
+    "name": "ドリップとスコーンの盛り付け",
+    "purpose": "注文に合う豆とスコーンを用意して、卓番号と一緒にホールへ渡す。",
+    "version": 1,
+    "timing": "厨房の注文受付から受け渡しまで",
+    "inputs": [
+      "厨房伝票",
+      "豆とラベル",
+      "店の抽出カード",
+      "温度計",
+      "秤",
+      "ドリッパー",
+      "トング"
+    ],
+    "outputs": [
+      "伝票と照合した飲み物とスコーン"
+    ],
+    "steps": [
+      {
+        "step_id": "P-BREW-S01",
+        "order": 1,
+        "title": "豆の選択・計量",
+        "actions": [
+          "伝票の豆名を読み、袋のラベルに指を置いて照合する。",
+          "抽出カードの杯数に合わせて豆を量り、指定の挽き目で挽く。"
+        ],
+        "decision_criteria": [
+          "指定の豆が足りないときは代用せずホールに知らせる。"
+        ],
+        "done_criterion": "使った豆の種類・量が伝票と抽出カードに合う。"
+      },
+      {
+        "step_id": "P-BREW-S02",
+        "order": 2,
+        "title": "湯温と抽出の管理",
+        "actions": [
+          "フィルターを湯通しして湯を捨てる。",
+          "温度計で88〜92℃を確認する。",
+          "抽出カードに沿って注ぎ、時間と抽出量を確かめる。"
+        ],
+        "decision_criteria": [
+          "湯温が範囲外なら抽出を待ち、出来上がりが基準外なら先輩に確認する。"
+        ],
+        "done_criterion": "一杯ごとに抽出量と時間をカードに照らしている。"
+      },
+      {
+        "step_id": "P-BREW-S03",
+        "order": 3,
+        "title": "焼き菓子の取り分け",
+        "actions": [
+          "伝票の種類・個数を陳列カードと照合する。",
+          "指定のトングで取り分け、卓番号の伝票と同じトレーに置く。"
+        ],
+        "decision_criteria": [
+          "陳列カードが外れて種類を確かめられないときは提供を保留する。"
+        ],
+        "done_criterion": "トレー上の品名と個数が伝票に一致する。"
+      }
+    ]
+  },
+  {
+    "kind": "procedure",
+    "schema_version": "1.0",
+    "procedure_id": "P-SERVE",
+    "name": "配膳・客席対応と下膳",
+    "purpose": "正しい卓へ提供し、間違いや遅れに対応し、次の案内ができる状態に戻す。",
+    "version": 1,
+    "timing": "商品完成から客席の再整備まで",
+    "inputs": [
+      "受け渡し伝票",
+      "トレー",
+      "座席図",
+      "清掃用具"
+    ],
+    "outputs": [
+      "提供済みの伝票",
+      "対応中の案件の引き継ぎ",
+      "清掃済みの卓"
+    ],
+    "steps": [
+      {
+        "step_id": "P-SERVE-S01",
+        "order": 1,
+        "title": "受け渡しと配膳",
+        "actions": [
+          "伝票とトレーを一組ずつ照合する。",
+          "卓番号を確認し、商品名を告げて安定した位置に置く。"
+        ],
+        "decision_criteria": [
+          "卓や商品が一致しないときは受け渡し台に戻して照合をやり直す。"
+        ],
+        "done_criterion": "正しい卓に提供した品だけが提供済みになっている。"
+      },
+      {
+        "step_id": "P-SERVE-S02",
+        "order": 2,
+        "title": "遅れ・注文違いへの対応",
+        "actions": [
+          "卓番号と申出の品を聞く。",
+          "厨房伝票と進行状況を確認し、責任者と対応を決めて客席へ伝える。"
+        ],
+        "decision_criteria": [
+          "やり直しは厨房の受付を確認し、対応待ちの伝票を残す。"
+        ],
+        "done_criterion": "客席への案内内容と、厨房で対応する品が一致する。"
+      },
+      {
+        "step_id": "P-SERVE-S03",
+        "order": 3,
+        "title": "下膳と客席のリセット",
+        "actions": [
+          "食器を下げて忘れ物を確認する。",
+          "卓と椅子を清掃し、備品を戻してから座席図を更新する。"
+        ],
+        "decision_criteria": [
+          "忘れ物は店の保管手順に従い責任者に渡す。"
+        ],
+        "done_criterion": "卓面が清潔で、備品と椅子がそろってから案内可になっている。"
+      }
+    ]
+  },
+  {
+    "kind": "procedure",
+    "schema_version": "1.0",
+    "procedure_id": "P-PAY",
+    "name": "会計と決済確認",
+    "purpose": "卓ごとの伝票を精算し、決済方法と結果をレジに残す。",
+    "version": 1,
+    "timing": "退店時",
+    "inputs": [
+      "卓伝票",
+      "レジ",
+      "決済端末",
+      "レシート"
+    ],
+    "outputs": [
+      "提供内容と合う精算済み伝票",
+      "支払方法と一致するレジ記録"
+    ],
+    "steps": [
+      {
+        "step_id": "P-PAY-S01",
+        "order": 1,
+        "title": "伝票の照合",
+        "actions": [
+          "卓番号を確認し、提供済みの品・変更・取消を伝票とレジ画面で照合する。",
+          "合計を読み上げる。"
+        ],
+        "decision_criteria": [
+          "未処理の訂正があれば厨房・ホールに確認してから会計を進める。"
+        ],
+        "done_criterion": "訂正を含む品名・点数・合計が伝票と一致している。"
+      },
+      {
+        "step_id": "P-PAY-S02",
+        "order": 2,
+        "title": "現金の受領と返金",
+        "actions": [
+          "預かった額を読み上げて入力し、釣り銭を金種ごとに取り出す。",
+          "表示額と照合して釣り銭とレシートを渡す。"
+        ],
+        "decision_criteria": [
+          "差が出たら受け渡しを止め、預かり額から先輩と照合する。"
+        ],
+        "done_criterion": "レジ表示と渡した釣り銭が一致している。"
+      },
+      {
+        "step_id": "P-PAY-S03",
+        "order": 3,
+        "title": "キャッシュレス決済",
+        "actions": [
+          "方式と金額を確認して端末へ入力する。",
+          "取引結果を確認し、レジを同じ支払方法で精算する。"
+        ],
+        "decision_criteria": [
+          "結果が不明なら取引履歴を責任者と確かめるまで再決済を保留する。"
+        ],
+        "done_criterion": "成功した取引が1件あり、レジ上の方式・金額が一致する。"
+      }
+    ]
+  },
+  {
+    "kind": "procedure",
+    "schema_version": "1.0",
+    "procedure_id": "P-WRAP",
+    "name": "器具の洗浄・在庫とレジ締め",
+    "purpose": "器具と設備を片付け、残数・差異・翌日の準備を引き継ぐ。",
+    "version": 1,
+    "timing": "閉店後、戸締まりの前",
+    "inputs": [
+      "洗浄手順表",
+      "器具別点検表",
+      "在庫表",
+      "レジ締め表",
+      "引き継ぎ欄"
+    ],
+    "outputs": [
+      "片付け済みの作業台",
+      "翌日の補充リスト",
+      "締め表と差異報告"
+    ],
+    "steps": [
+      {
+        "step_id": "P-WRAP-S01",
+        "order": 1,
+        "title": "食器・器具の洗浄と収納",
+        "actions": [
+          "使用済みと洗浄後の置き場を分ける。",
+          "器具別の手順で洗浄・乾燥し、破損を確認して収納する。"
+        ],
+        "decision_criteria": [
+          "欠けた器は通常の棚から外し、責任者へ渡す。"
+        ],
+        "done_criterion": "乾いた器具だけが所定の清潔な棚に収まっている。"
+      },
+      {
+        "step_id": "P-WRAP-S02",
+        "order": 2,
+        "title": "残数・廃棄・補充の記録",
+        "actions": [
+          "豆とスコーンの現物を数え、廃棄分を分けて記入する。",
+          "翌日の必要数と比べて補充品を引き継ぐ。"
+        ],
+        "decision_criteria": [
+          "表と現物が合わないときは数え直して差を残す。"
+        ],
+        "done_criterion": "翌日に使える残数と補充の対象を在庫表から読み取れる。"
+      },
+      {
+        "step_id": "P-WRAP-S03",
+        "order": 3,
+        "title": "レジ締めと差異の引き継ぎ",
+        "actions": [
+          "現金を金種別に数え、準備金を分けて現金売上と照合する。",
+          "端末集計を決済方法別に確認し、差を締め表に記入する。"
+        ],
+        "decision_criteria": [
+          "差が残ったら数え直しの結果も記入して責任者に渡す。"
+        ],
+        "done_criterion": "現金・端末別の結果と差異の有無が締め表に記録されている。"
+      },
+      {
+        "step_id": "P-WRAP-S04",
+        "order": 4,
+        "title": "設備と翌日への申し送り",
+        "actions": [
+          "点検表の機器名を見て停止対象を一台ずつ確認する。",
+          "冷蔵設備の稼働を確認し、異常と翌日の作業を引き継ぎ欄に記す。"
+        ],
+        "decision_criteria": [
+          "保冷機器に異常があれば食材の扱いを責任者と確認してから退店する。"
+        ],
+        "done_criterion": "停止対象と常時稼働の設備が点検済みで、申し送りが読める。"
+      }
+    ]
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-OP0001",
+    "step_id": "P-OPEN-S01",
+    "observed_behavior": "手を洗った後、共用の布巾で手を拭いた。",
+    "impact": "衛生",
+    "hypotheses": [
+      "手拭き用ペーパーと作業台用の布巾の置き場を混同した可能性がある。"
+    ],
+    "check_question": "洗った手は何で拭く？",
+    "mentor_prompts": [
+      "布巾は次にどこを拭くものかな。"
+    ],
+    "coaching_steps": [
+      "手洗い場で使い捨てペーパーの位置を確認する。",
+      "手洗いをやり直し、ペーパーで拭いてからエプロンを着ける。"
+    ],
+    "success_criterion": "手洗いからペーパーでの乾燥まで、声かけなしで行える。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-OP0002",
+    "step_id": "P-OPEN-S08",
+    "observed_behavior": "お手洗いの備品を見ないまま営業中の札を出した。",
+    "impact": "接客",
+    "hypotheses": [
+      "客席の確認を終えた時点で、開店できると思ったかもしれない。"
+    ],
+    "check_question": "札を返す直前にチェック表のどの欄を見る？",
+    "mentor_prompts": [
+      "お客様が今お手洗いを使ったら、足りない物はないかな。"
+    ],
+    "coaching_steps": [
+      "お手洗いでペーパーとソープの残量を見る。",
+      "必要分を補充し、チェック表の空欄を確認してから札を返す。"
+    ],
+    "success_criterion": "備品の現物とチェック表を照合してから開店できる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-OP0003",
+    "step_id": "P-OPEN-S07",
+    "observed_behavior": "AIへの依頼に今日の豆とスコーンの名前を入れず、店に合わない一般的な文案になっていた。",
+    "impact": "接客",
+    "hypotheses": [
+      "依頼前に商品名を拾う手順が定着していない可能性がある。"
+    ],
+    "check_question": "今日の黒板に載せる商品名はどこで確かめる？",
+    "mentor_prompts": [
+      "依頼文だけ見て、今日の豆がどれか分かるかな。"
+    ],
+    "coaching_steps": [
+      "チェック表で今日の豆とスコーンを読み上げる。",
+      "商品名を入れて依頼し、最初の文案と比べる。"
+    ],
+    "success_criterion": "依頼文に今日の豆とスコーンの名前を入れてからAIに渡せる。",
+    "source": "OJT記録の集約"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-ST0001",
+    "step_id": "P-STOCK-S01",
+    "observed_behavior": "発注した箱数だけを見て、袋の破れた粉を受入済みにした。",
+    "impact": "衛生",
+    "hypotheses": [
+      "数量の欄だけが受入条件だと考えた可能性がある。"
+    ],
+    "check_question": "受領印を押す前に箱の中の何を見る？",
+    "mentor_prompts": [
+      "この粉はどこからこぼれたのかな。"
+    ],
+    "coaching_steps": [
+      "袋を一つずつ見て破れた品を分ける。",
+      "納品票に保留を記し、責任者へ渡す。"
+    ],
+    "success_criterion": "包装に異常のある品を通常在庫へ入れる前に分けられる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-ST0002",
+    "step_id": "P-STOCK-S02",
+    "observed_behavior": "届いた牛乳を先に使うパックの手前に並べた。",
+    "impact": "品質",
+    "hypotheses": [
+      "補充時に期限表示を見比べる習慣がないのかもしれない。"
+    ],
+    "check_question": "次に取り出すパックの期限はいつ？",
+    "mentor_prompts": [
+      "奥のパックと比べてどちらを先に使う？"
+    ],
+    "coaching_steps": [
+      "両方の期限を読み上げる。",
+      "先に使うものが手前になるように並べ直す。"
+    ],
+    "success_criterion": "期限を比べ、先に使うパックを一度で取り出せる配置にできる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-ST0003",
+    "step_id": "P-STOCK-S03",
+    "observed_behavior": "容器を載せた重さのまま粉を量った。",
+    "impact": "品質",
+    "hypotheses": [
+      "秤をゼロに合わせる時点を覚えていない可能性がある。"
+    ],
+    "check_question": "粉を入れる直前の表示はいくつ？",
+    "mentor_prompts": [
+      "空の容器だけを載せると、表示はどうなる？"
+    ],
+    "coaching_steps": [
+      "材料を分け、空の容器で秤をゼロにする。",
+      "粉を量り直して仕込み表と照合する。"
+    ],
+    "success_criterion": "別の容器でもゼロを確かめてから材料を量れる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-ST0004",
+    "step_id": "P-STOCK-S04",
+    "observed_behavior": "冷蔵庫に種類だけを書いた生地を入れ、使用期限を記さなかった。",
+    "impact": "衛生",
+    "hypotheses": [
+      "仕込み表の日付だけで保管中も追えると思った可能性がある。"
+    ],
+    "check_question": "容器だけを受け取った翌朝の担当者は何を読む？",
+    "mentor_prompts": [
+      "この生地をいつまで使えるか、どこで確認しよう。"
+    ],
+    "coaching_steps": [
+      "仕込み表と店の期限基準を照合する。",
+      "種類・仕込み日・使用期限を容器に書き、翌日担当の目線で読み返す。"
+    ],
+    "success_criterion": "容器の表示だけで種類と使用期限を判別できる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-OR0001",
+    "step_id": "P-ORDER-S01",
+    "observed_behavior": "前の客が退店した直後、食器の残る卓へ次の客を案内した。",
+    "impact": "接客",
+    "hypotheses": [
+      "退店と清掃完了の表示を同じと受け取った可能性がある。"
+    ],
+    "check_question": "座席図のどの表示なら案内できる？",
+    "mentor_prompts": [
+      "この卓に今すぐメニューを置けるかな。"
+    ],
+    "coaching_steps": [
+      "卓面を一緒に確認する。",
+      "未清掃の表示に戻し、清掃済みの卓を探して案内する。"
+    ],
+    "success_criterion": "案内前に卓面と座席図の両方を確認できる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-OR0002",
+    "step_id": "P-ORDER-S02",
+    "observed_behavior": "季節のスコーンの原材料を、前回の配合の記憶で案内した。",
+    "impact": "安全",
+    "hypotheses": [
+      "定番と季節商品の原材料表が別だと気づかなかった可能性がある。"
+    ],
+    "check_question": "今日の配合は何を見て確かめる？",
+    "mentor_prompts": [
+      "この表示と原材料表は同じ商品を指しているかな。"
+    ],
+    "coaching_steps": [
+      "案内を止め、現品の表示と当日の原材料表を照合する。",
+      "責任者に確認し、分かる範囲と確認できない点を伝える。"
+    ],
+    "success_criterion": "原材料の質問を受けた時に、記憶で即答せず当日分を確認できる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-OR0003",
+    "step_id": "P-ORDER-S03",
+    "observed_behavior": "豆の変更を手元の伝票だけに書き、厨房には元の注文が残った。",
+    "impact": "品質",
+    "hypotheses": [
+      "自分の伝票を直すと厨房にも反映されると思ったのかもしれない。"
+    ],
+    "check_question": "変更した豆の名前を、厨房はどの伝票で見る？",
+    "mentor_prompts": [
+      "受け渡し台に残っている伝票には何と書いてある？"
+    ],
+    "coaching_steps": [
+      "訂正を厨房へ伝え、作業状況を確認する。",
+      "両方の伝票を突き合わせ、変更後の豆を復唱する。"
+    ],
+    "success_criterion": "注文を変更したとき厨房と客席で同じ内容を指せる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-BR0001",
+    "step_id": "P-BREW-S01",
+    "observed_behavior": "季節の豆の伝票に対して、隣の「天の川」の袋から豆を挽いた。",
+    "impact": "品質",
+    "hypotheses": [
+      "置き場所で豆を選んでいる可能性がある。"
+    ],
+    "check_question": "袋を開ける前に何と何を合わせる？",
+    "mentor_prompts": [
+      "手元の袋の名前を伝票と続けて読んでみよう。"
+    ],
+    "coaching_steps": [
+      "袋と伝票を並べて豆名を読む。",
+      "注文に合う豆を選び直し、計量してから挽く。"
+    ],
+    "success_criterion": "袋の位置が変わっても伝票と同じ豆を選べる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-BR0002",
+    "step_id": "P-BREW-S02",
+    "observed_behavior": "抽出の終了をカップの見た目で決め、抽出量を確認しなかった。",
+    "impact": "品質",
+    "hypotheses": [
+      "カップの縁までの距離を基準にした可能性がある。"
+    ],
+    "check_question": "終わりはカードのどの数値で判断する？",
+    "mentor_prompts": [
+      "形の違うカップでも同じ量か、何で分かる？"
+    ],
+    "coaching_steps": [
+      "カードの目標量と時間を確認する。",
+      "秤とタイマーを見て一杯分を抽出し、結果を照合する。"
+    ],
+    "success_criterion": "抽出の終了時に量と時間の両方を示せる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-BR0003",
+    "step_id": "P-BREW-S03",
+    "observed_behavior": "見た目の似た季節のスコーンを定番品の皿に取った。",
+    "impact": "品質",
+    "hypotheses": [
+      "陳列位置だけを手掛かりにした可能性がある。"
+    ],
+    "check_question": "トングを持つ前にどの商品名を読む？",
+    "mentor_prompts": [
+      "この皿と伝票を結びつける表示はどれ？"
+    ],
+    "coaching_steps": [
+      "陳列カードと伝票を並べて読み合わせる。",
+      "合う品を指定のトングで取り、個数を確かめる。"
+    ],
+    "success_criterion": "陳列場所が変わっても種類と個数を照合できる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-SE0001",
+    "step_id": "P-SERVE-S01",
+    "observed_behavior": "同じ豆を頼んだ別の卓へ、スコーン付きのトレーを運んだ。",
+    "impact": "接客",
+    "hypotheses": [
+      "飲み物が同じなら同じ注文だと判断した可能性がある。"
+    ],
+    "check_question": "商品名のほかに、受け渡しで何を確認する？",
+    "mentor_prompts": [
+      "このスコーンの伝票はどの卓にひも付いている？"
+    ],
+    "coaching_steps": [
+      "受け渡し台で卓番号と全品を照合する。",
+      "該当卓で商品名を告げて提供済みにする。"
+    ],
+    "success_criterion": "同じ豆の注文が並んでも卓と付け合わせを取り違えず提供できる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-SE0002",
+    "step_id": "P-SERVE-S02",
+    "observed_behavior": "遅れている一杯を厨房で確認せず「すぐです」と案内した。",
+    "impact": "接客",
+    "hypotheses": [
+      "待たせないことを優先して見込みを推測した可能性がある。"
+    ],
+    "check_question": "時間を伝える前にどの伝票の進み具合を見る？",
+    "mentor_prompts": [
+      "抽出が始まったか、どこで分かるかな。"
+    ],
+    "coaching_steps": [
+      "卓と品を特定して厨房に進捗を確認する。",
+      "確認した状況を客席に伝え、未提供の伝票を残す。"
+    ],
+    "success_criterion": "未提供品の状況を確認した上で客席に案内できる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-SE0003",
+    "step_id": "P-SERVE-S03",
+    "observed_behavior": "食器を下げたところで卓を案内可に戻し、パンくずが残った。",
+    "impact": "衛生",
+    "hypotheses": [
+      "下膳の完了と次の案内の開始を同じ時点だと考えた可能性がある。"
+    ],
+    "check_question": "卓の状態を変えるのはどの作業の後？",
+    "mentor_prompts": [
+      "次のお客様の位置から卓面を見てみよう。"
+    ],
+    "coaching_steps": [
+      "卓を清掃中に戻す。",
+      "卓面と椅子を清掃し、備品を戻してから座席図を更新する。"
+    ],
+    "success_criterion": "清掃と備品の確認が済んだ卓だけを案内可にできる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-PA0001",
+    "step_id": "P-PAY-S01",
+    "observed_behavior": "取り消したスコーンがレジに残ったまま合計を伝えた。",
+    "impact": "金銭",
+    "hypotheses": [
+      "伝票の取消線をレジで照合する手順を飛ばした可能性がある。"
+    ],
+    "check_question": "伝票に訂正がある時、合計の前に何を確かめる？",
+    "mentor_prompts": [
+      "この取消線と同じ品はレジでどう表示されている？"
+    ],
+    "coaching_steps": [
+      "伝票の変更品を一つずつレジ画面と照合する。",
+      "担当者に確認して修正し、新しい合計を伝える。"
+    ],
+    "success_criterion": "取消を含む伝票でも提供済みの点数だけで合計できる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-PA0002",
+    "step_id": "P-PAY-S02",
+    "observed_behavior": "預かり額の入力前に紙幣をしまい、受け取った額を確認し直せなかった。",
+    "impact": "金銭",
+    "hypotheses": [
+      "預かった紙幣をしまうタイミングが早かった可能性がある。"
+    ],
+    "check_question": "預かり額はいつ声に出して照合する？",
+    "mentor_prompts": [
+      "今ならどの紙幣を受け取ったか一緒に確かめられる？"
+    ],
+    "coaching_steps": [
+      "受領時に額を読み上げ、レジ表示と照合する。",
+      "釣り銭を確認して渡し、店の手順で預かり金を収納する。"
+    ],
+    "success_criterion": "次の模擬会計で預かり額と表示を照合して釣り銭を渡せる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-PA0003",
+    "step_id": "P-PAY-S03",
+    "observed_behavior": "端末の応答が遅く、取引履歴を見ずにもう一度決済しようとした。",
+    "impact": "金銭",
+    "hypotheses": [
+      "画面が戻った時点で失敗したと思い込んだ可能性がある。"
+    ],
+    "check_question": "もう一度操作する前にどこで結果を見る？",
+    "mentor_prompts": [
+      "最初の取引が成功していたら、二回目はどうなる？"
+    ],
+    "coaching_steps": [
+      "再操作を止め、責任者と直前の取引結果を照合する。",
+      "成功・失敗・未確定を区別し、確定した結果だけをレジに反映する。"
+    ],
+    "success_criterion": "結果が不明なとき再決済を止め、履歴確認を依頼できる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-WR0001",
+    "step_id": "P-WRAP-S01",
+    "observed_behavior": "洗ったドリッパーを使用済み器具の水切りかごに戻した。",
+    "impact": "衛生",
+    "hypotheses": [
+      "洗浄前後の置き場の表示が視線に入らなかった可能性がある。"
+    ],
+    "check_question": "洗った器具はどこからどこへ動かす？",
+    "mentor_prompts": [
+      "このかごに先ほど入っていたのはどんな器具？"
+    ],
+    "coaching_steps": [
+      "作業台の汚れた側と清潔な側を指でたどる。",
+      "器具を洗い直し、清潔な側で乾燥させて収納する。"
+    ],
+    "success_criterion": "置き場を取り違えず洗浄から収納まで進められる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-WR0002",
+    "step_id": "P-WRAP-S02",
+    "observed_behavior": "廃棄予定のスコーンを翌日使える在庫に数えた。",
+    "impact": "品質",
+    "hypotheses": [
+      "棚の総数をそのまま使用可能数にした可能性がある。"
+    ],
+    "check_question": "翌日の注文に使える数はどの欄？",
+    "mentor_prompts": [
+      "この廃棄分を除くと、何個を引き継げる？"
+    ],
+    "coaching_steps": [
+      "現物を使用可能分と廃棄分に分ける。",
+      "それぞれ数えて別欄に記入し、補充の要否を判断する。"
+    ],
+    "success_criterion": "翌日に使える残数を現物と表で一致させられる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-WR0003",
+    "step_id": "P-WRAP-S03",
+    "observed_behavior": "釣り銭準備金を含めた現金総額を現金売上と比べた。",
+    "impact": "金銭",
+    "hypotheses": [
+      "締め表の準備金欄を飛ばした可能性がある。"
+    ],
+    "check_question": "営業前からレジにあったお金はどの欄に書く？",
+    "mentor_prompts": [
+      "今数えた額のうち、今日の会計で増えた分はどれ？"
+    ],
+    "coaching_steps": [
+      "金種別の合計と準備金の欄を順に確認する。",
+      "準備金を分けた額で照合し、残る差を責任者に報告する。"
+    ],
+    "success_criterion": "準備金を区別して売上と照合し、差異の有無を記録できる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-WR0004",
+    "step_id": "P-WRAP-S04",
+    "observed_behavior": "閉店時に冷蔵庫も停止対象としてチェックを入れようとした。",
+    "impact": "衛生",
+    "hypotheses": [
+      "設備の点検をすべて電源を切る作業と捉えた可能性がある。"
+    ],
+    "check_question": "一晩動かす機器は点検表のどこにある？",
+    "mentor_prompts": [
+      "明日の生地はどの設備で保管している？"
+    ],
+    "coaching_steps": [
+      "点検表を停止対象と常時稼働に分けて読む。",
+      "冷蔵庫の稼働状態を確認し、該当欄に記入する。"
+    ],
+    "success_criterion": "停止対象と保冷設備を区別して点検を完了できる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-CL0001",
+    "step_id": "P-CLOSE-S01",
+    "observed_behavior": "お手洗いへの声かけを省いて照明を消そうとした。",
+    "impact": "安全",
+    "hypotheses": [
+      "廊下が空ならお手洗いも空だと考えた可能性がある。"
+    ],
+    "check_question": "消灯する前にどこに向けて声をかける？",
+    "mentor_prompts": [
+      "扉の向こうに利用中の人がいたらどう確かめよう。"
+    ],
+    "coaching_steps": [
+      "消灯を待ち、廊下とお手洗いの両方で目視と声かけを行う。",
+      "利用中なら店長に連絡し、無人を確認してから消灯する。"
+    ],
+    "success_criterion": "在室確認を済ませてから消灯と記入ができる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-CL0002",
+    "step_id": "P-CLOSE-S02",
+    "observed_behavior": "外した旗を入口に立てかけたままチェックを入れた。",
+    "impact": "その他",
+    "hypotheses": [
+      "ポールから外すところまでが完了だと受け取った可能性がある。"
+    ],
+    "check_question": "旗を翌朝取り出すのはどこ？",
+    "mentor_prompts": [
+      "チェック表を閉じたあと、この旗はどこにあるかな。"
+    ],
+    "coaching_steps": [
+      "旗をたたんで入口の旗入れに収める。",
+      "収納した現物を見てからチェックする。"
+    ],
+    "success_criterion": "旗の収納を確認してから該当欄を埋められる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-CL0003",
+    "step_id": "P-CLOSE-S03",
+    "observed_behavior": "端の窓だけカーテンを閉め忘れた。",
+    "impact": "その他",
+    "hypotheses": [
+      "中央の窓だけを見て終わりと判断した可能性がある。"
+    ],
+    "check_question": "窓をどの端からたどると抜けを防げる？",
+    "mentor_prompts": [
+      "最後の一枚はどの窓に掛かっている？"
+    ],
+    "coaching_steps": [
+      "窓を片端から順番にたどる。",
+      "最後の窓まで閉まったことを見てから記入する。"
+    ],
+    "success_criterion": "すべての窓を順に確認し、閉め残しを見つけられる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-CL0004",
+    "step_id": "P-CLOSE-S04",
+    "observed_behavior": "電話の転送ボタンを押した直後にチェックし、転送表示を見なかった。",
+    "impact": "その他",
+    "hypotheses": [
+      "操作と設定の成立を同じだと思った可能性がある。"
+    ],
+    "check_question": "転送が有効になった証拠は電話機のどこに出る？",
+    "mentor_prompts": [
+      "今の表示をメモの完了例と比べるとどうかな。"
+    ],
+    "coaching_steps": [
+      "設定メモと実際の画面を並べる。",
+      "転送中の表示を確認し、出ない場合は再確認して店長に知らせる。"
+    ],
+    "success_criterion": "転送中の表示を示してからチェックできる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-CL0005",
+    "step_id": "P-CLOSE-S05",
+    "observed_behavior": "鍵を回しただけでドアを引かず、施錠済みとした。",
+    "impact": "安全",
+    "hypotheses": [
+      "鍵を回した感触だけで判断した可能性がある。"
+    ],
+    "check_question": "鍵を抜いたあと、何が確認できたら完了？",
+    "mentor_prompts": [
+      "ドアが閉まって見えることと施錠をどう区別する？"
+    ],
+    "coaching_steps": [
+      "入口で施錠操作後にドアを引く。",
+      "開かないことを確かめて記入し、異常ならその場から店長へ連絡する。"
+    ],
+    "success_criterion": "自分でドアを引いて施錠を確認してから入口を離れられる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-CL0006",
+    "step_id": "P-CLOSE-S06",
+    "observed_behavior": "電話転送の記載が抜けたAIの文案を、そのまま終業報告に使おうとした。",
+    "impact": "その他",
+    "hypotheses": [
+      "文章が整っていて点検項目も全部あるように感じた可能性がある。"
+    ],
+    "check_question": "送信前に何項目を何と照合する？",
+    "mentor_prompts": [
+      "転送を確認したことは文案のどこから分かる？"
+    ],
+    "coaching_steps": [
+      "チェック表の5項目と文案を一対一で照合する。",
+      "欠けた確認結果を追記し、再度数えてから送る。"
+    ],
+    "success_criterion": "5項目すべての現場の確認結果が文面に含まれていると示せる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261021-ST0003",
+    "record_date": "2026-10-21",
+    "step_id": "P-STOCK-S03",
+    "stumble_id": "SP-ST0003",
+    "difficulty_point": "空の容器の重さを含めたまま粉を量り始めた。",
+    "coaching_steps": [
+      "容器だけを載せて表示を一緒に読んだ。",
+      "風袋を引く操作を示し、同じ材料を量り直してもらった。"
+    ],
+    "proficiency_level": 1,
+    "improvement_signs": [
+      "指示の後、表示がゼロになったことを確かめて粉を入れた。"
+    ],
+    "next_check": {
+      "task": "次の仕込みで別の容器を使って計量する。",
+      "success_criterion": "声かけなしで容器を載せた後にゼロ表示を確認できる。"
+    }
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261022-OR0003",
+    "record_date": "2026-10-22",
+    "step_id": "P-ORDER-S03",
+    "stumble_id": "SP-OR0003",
+    "difficulty_point": "注文変更を客席側の伝票にだけ反映した。",
+    "coaching_steps": [
+      "厨房の有効な伝票を取りに行ってもらった。",
+      "二枚の豆名を読み比べてもらった。"
+    ],
+    "proficiency_level": 2,
+    "improvement_signs": [
+      "変更後の豆名を厨房に伝えたが、作業開始の有無は聞き忘れた。"
+    ],
+    "next_check": {
+      "task": "次の変更注文を厨房へ引き継ぐ。",
+      "success_criterion": "客席と厨房の伝票を一致させ、作業状況も確認する。"
+    }
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261022-BR0001",
+    "record_date": "2026-10-22",
+    "step_id": "P-BREW-S01",
+    "stumble_id": "SP-BR0001",
+    "difficulty_point": "天の川の袋を手に取り、挽く直前まで季節の豆の注文だと気づかなかった。",
+    "coaching_steps": [
+      "挽く前に、手元で注文を確認する方法を尋ねた。"
+    ],
+    "proficiency_level": 3,
+    "improvement_signs": [
+      "袋を戻し、伝票とラベルの豆名を読み合わせ、定位置が変わり得るからと理由を説明した。"
+    ],
+    "next_check": {
+      "task": "二種類の豆の伝票を続けて扱う。",
+      "success_criterion": "両方の伝票で豆名を照合してから挽ける。"
+    }
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261023-SE0002",
+    "record_date": "2026-10-23",
+    "step_id": "P-SERVE-S02",
+    "stumble_id": "SP-SE0002",
+    "difficulty_point": "厨房に聞かず、未提供の一杯をもうすぐ出せると答えた。",
+    "coaching_steps": [
+      "未提供の伝票を一緒に探した。",
+      "卓番号と豆名を示し、厨房に進み具合を尋ねてもらった。"
+    ],
+    "proficiency_level": 1,
+    "improvement_signs": [
+      "確認後は抽出が始まったところだと客席に伝えられた。"
+    ],
+    "next_check": {
+      "task": "次の遅延問い合わせに対応する。",
+      "success_criterion": "伝票で品を特定し、確認した状況を案内する。"
+    }
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261023-PA0003",
+    "record_date": "2026-10-23",
+    "step_id": "P-PAY-S03",
+    "stumble_id": "SP-PA0003",
+    "difficulty_point": "端末の確定表示を見失い、同じ支払いを再入力しかけた。",
+    "coaching_steps": [
+      "再入力を止め、履歴にある直前の取引を一緒に開いた。",
+      "取引結果とレジ伝票を照らしてもらった。"
+    ],
+    "proficiency_level": 1,
+    "improvement_signs": [
+      "成功済みの表示を見つけ、二回目の操作を取りやめた。"
+    ],
+    "next_check": {
+      "task": "結果不明の模擬決済を扱う。",
+      "success_criterion": "再操作前に責任者と取引履歴を確かめる。"
+    }
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261024-WR0002",
+    "record_date": "2026-10-24",
+    "step_id": "P-WRAP-S02",
+    "stumble_id": "SP-WR0002",
+    "difficulty_point": "廃棄分を分ける前の数を翌日の残数欄に書いた。",
+    "coaching_steps": [
+      "廃棄欄と使用可能欄を見比べてもらった。"
+    ],
+    "proficiency_level": 2,
+    "improvement_signs": [
+      "廃棄分を引いて残数を直したが、次の日の補充欄が空欄だった。"
+    ],
+    "next_check": {
+      "task": "次の閉店時に残数から補充の要否を判断する。",
+      "success_criterion": "使用可能数と補充の要否を続けて記入する。"
+    }
+  },
+  {
+    "kind": "ojt_record",
+    "schema_version": "1.0",
+    "record_id": "OJT-20261024-CL0004",
+    "record_date": "2026-10-24",
+    "step_id": "P-CLOSE-S04",
+    "stumble_id": "SP-CL0004",
+    "difficulty_point": "転送ボタンを押すとすぐに点検票へ手を伸ばした。",
+    "coaching_steps": [
+      "操作が成立したことをどこで判定するか尋ねた。"
+    ],
+    "proficiency_level": 3,
+    "improvement_signs": [
+      "電話機の表示を自分で確認し、ボタンを押しただけでは設定結果が分からないと説明した。"
+    ],
+    "next_check": {
+      "task": "翌日の閉店時に転送設定を完了する。",
+      "success_criterion": "転送中の表示を示した後で点検票に記入する。"
+    }
+  }
+]

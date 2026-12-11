@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ojt-tsumazuki-kit:ojt-record:v1",
+  "title": "OjtRecord",
+  "description": "SQLiteに保存する確定版のOJT記録。下書きに、記録IDと日付を付けたもの。誰のつまずきかは記録しない。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "record_id",
+    "record_date",
+    "step_id",
+    "difficulty_point",
+    "coaching_steps",
+    "proficiency_level",
+    "next_check",
+    "improvement_signs"
+  ],
+  "properties": {
+    "kind": { "type": "string", "const": "ojt_record" },
+    "schema_version": { "type": "string", "const": "1.0" },
+    "record_id": {
+      "type": "string",
+      "description": "登録スクリプトが自動で付ける記録ID。",
+      "pattern": "^OJT-[0-9]{8}-[A-Z0-9]{6}$"
+    },
+    "record_date": { "type": "string", "format": "date" },
+    "step_id": {
+      "type": "string",
+      "pattern": "^P-[A-Z0-9]{2,12}-S[0-9]{2}$"
+    },
+    "stumble_id": {
+      "type": "string",
+      "pattern": "^SP-[A-Z0-9]{6}$"
+    },
+    "difficulty_point": { "type": "string", "minLength": 1, "maxLength": 400 },
+    "coaching_steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+    },
+    "proficiency_level": { "type": "integer", "enum": [0, 1, 2, 3] },
+    "next_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task", "success_criterion"],
+      "properties": {
+        "task": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "success_criterion": { "type": "string", "minLength": 1, "maxLength": 250 }
+      }
+    },
+    "improvement_signs": {
+      "type": "array",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+    }
+  }
+}

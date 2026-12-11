@@ -1,0 +1,161 @@
+[
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-B9DX3F",
+    "step_id": "P-OPEN-S02",
+    "observed_behavior": "焙煎日を見ずに、手前にあった新しい袋から開けていた。",
+    "impact": "品質",
+    "hypotheses": [
+      "新しい袋ほど良いと考えている。",
+      "焙煎日ラベルの位置を知らない。"
+    ],
+    "check_question": "どの袋から使う？　それはどこを見れば分かる？",
+    "mentor_prompts": [
+      "この2つの袋、焙煎日はそれぞれいつ？"
+    ],
+    "coaching_steps": [
+      "焙煎日ラベルの位置を一緒に確認する。",
+      "2つの袋の焙煎日を読み上げてもらう。",
+      "焙煎日の古い順に並べ替えてもらう。"
+    ],
+    "success_criterion": "袋を開ける前に焙煎日を読み、古い袋から使える。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-K7RM2Q",
+    "step_id": "P-OPEN-S03",
+    "observed_behavior": "湯温を測らずに、沸騰直後のお湯で抽出を始めていた。",
+    "impact": "品質",
+    "hypotheses": [
+      "沸騰したお湯がいちばん良いと思っている。",
+      "温度計の置き場所を知らない。"
+    ],
+    "check_question": "抽出を始める前に、何を確かめる？",
+    "mentor_prompts": [
+      "今のお湯、何度か測ってみようか。"
+    ],
+    "coaching_steps": [
+      "手順書に書かれた湯温の基準を読み上げてもらう。",
+      "温度計で湯温を測ってもらう。",
+      "基準の範囲に下がってから抽出してもらう。"
+    ],
+    "success_criterion": "声かけなしで湯温を測り、基準の範囲で抽出を始められる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-W4HT8N",
+    "step_id": "P-OPEN-S03",
+    "observed_behavior": "ペーパーフィルターを湯通しせずに、豆を入れて抽出していた。",
+    "impact": "品質",
+    "hypotheses": [
+      "湯通しの目的（紙のにおいを取る・器具を温める）を知らない。"
+    ],
+    "check_question": "豆を入れる前に、ドリッパーにすることは？",
+    "mentor_prompts": [
+      "お湯をかけたフィルターと、かけていないフィルター、においを比べてみて。"
+    ],
+    "coaching_steps": [
+      "湯通しの目的を2つ伝える。",
+      "湯通ししたフィルターと、していないフィルターのにおいを比べてもらう。",
+      "次の1杯から、湯通しを先に行ってもらう。"
+    ],
+    "success_criterion": "豆を入れる前に、湯通しと湯捨てを自分から行える。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-Q6PL5V",
+    "step_id": "P-OPEN-S04",
+    "observed_behavior": "試飲で「いつもと同じ」と言うだけで、香り・酸味・苦味・後味を言葉にしていなかった。",
+    "impact": "品質",
+    "hypotheses": [
+      "味を言い表す言葉をまだ持っていない。",
+      "何と何を比べればよいかが分からない。"
+    ],
+    "check_question": "香り・酸味・苦味・後味のうち、今日いちばん気になるのはどれ？",
+    "mentor_prompts": [
+      "酸味だけに絞ると、昨日と比べてどう？"
+    ],
+    "coaching_steps": [
+      "4項目を1つずつ順に確かめてもらう。",
+      "1項目だけ「強い・弱い・同じ」で答えてもらう。",
+      "その答えを試飲メモに1行で書いてもらう。"
+    ],
+    "success_criterion": "試飲メモに、少なくとも1項目について具体的な言葉で書ける。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-T2GZ9K",
+    "step_id": "P-OPEN-S05",
+    "observed_behavior": "スコーンを並べたあと、焼き上がり時刻のカードを置き忘れていた。",
+    "impact": "接客",
+    "hypotheses": [
+      "カードの目的（お客様への案内と、陳列時間の管理）を知らない。"
+    ],
+    "check_question": "スコーンを並べたら、ほかに何を置く？",
+    "mentor_prompts": [
+      "お客様に「いつ焼けたの？」と聞かれたら、どこを見れば答えられる？"
+    ],
+    "coaching_steps": [
+      "カードの2つの目的を伝える。",
+      "カードに時刻を書いて置いてもらう。",
+      "チェック表の該当欄にチェックしてもらう。"
+    ],
+    "success_criterion": "スコーンを並べた直後に、自分からカードを置ける。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-M3CJ7Y",
+    "step_id": "P-OPEN-S06",
+    "observed_behavior": "釣り銭を金種ごとに数えず、合計額だけを確かめていた。",
+    "impact": "金銭",
+    "hypotheses": [
+      "合計が合えば十分だと思っている。",
+      "レジ点検票の金種欄の意味を知らない。"
+    ],
+    "check_question": "レジ点検票は、どの順番で埋める？",
+    "mentor_prompts": [
+      "千円札は何枚あった？"
+    ],
+    "coaching_steps": [
+      "レジ点検票の金種欄を、上から指でたどってもらう。",
+      "金種ごとに数えて、枚数を書いてもらう。",
+      "最後に合計を準備金の額と照らし合わせてもらう。"
+    ],
+    "success_criterion": "点検票の金種別の欄をすべて埋めてから、合計を確認できる。",
+    "source": "事業者の聞き取り"
+  },
+  {
+    "kind": "stumble_point",
+    "schema_version": "1.0",
+    "stumble_id": "SP-H8VN4T",
+    "step_id": "P-OPEN-S07",
+    "observed_behavior": "AIの文案をそのまま黒板に書き、今日の在庫にない商品が入っていた。",
+    "impact": "接客",
+    "hypotheses": [
+      "AIの文案は正しいと思っている。",
+      "在庫との照合がこの工程に含まれると知らない。"
+    ],
+    "check_question": "黒板に書く前に、文案のどこを確かめる？",
+    "mentor_prompts": [
+      "この3行に出てくる商品、ショーケースと棚に全部ある？"
+    ],
+    "coaching_steps": [
+      "文案に出てくる商品名に印をつけてもらう。",
+      "ショーケースと棚で、1つずつ照らし合わせてもらう。",
+      "在庫にないものを消してから、書き直してもらう。"
+    ],
+    "success_criterion": "黒板に書く前に、文案の商品をすべて在庫と照らし合わせられる。",
+    "source": "事業者の聞き取り"
+  }
+]

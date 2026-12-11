@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ojt-tsumazuki-kit:procedure:v1",
+  "title": "Procedure",
+  "description": "1つの業務の手順書。業務のAIスキル化（手順の言語化）と、つまずきマップの骨組みになる。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "procedure_id",
+    "name",
+    "purpose",
+    "version",
+    "inputs",
+    "outputs",
+    "steps"
+  ],
+  "properties": {
+    "kind": { "type": "string", "const": "procedure" },
+    "schema_version": { "type": "string", "const": "1.0" },
+    "procedure_id": {
+      "type": "string",
+      "description": "業務ID。P- のあとに英大文字・数字2〜12字。例：P-OPEN",
+      "pattern": "^P-[A-Z0-9]{2,12}$"
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 50 },
+    "purpose": {
+      "type": "string",
+      "description": "この業務を終えたとき、どういう状態になっていればよいか。",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "手順を改訂するたびに1つ上げる。"
+    },
+    "timing": {
+      "type": "string",
+      "description": "いつ行う業務か。例：開店60分前〜開店",
+      "maxLength": 100
+    },
+    "inputs": {
+      "type": "array",
+      "description": "使う物・情報。",
+      "maxItems": 15,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 100 }
+    },
+    "outputs": {
+      "type": "array",
+      "description": "業務を終えたときにできあがっている状態・成果物。",
+      "minItems": 1,
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 100 }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": { "$ref": "#/$defs/step" }
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["step_id", "order", "title", "actions", "done_criterion"],
+      "properties": {
+        "step_id": {
+          "type": "string",
+          "description": "工程ID。業務IDのあとに -S と2桁の番号。例：P-OPEN-S03",
+          "pattern": "^P-[A-Z0-9]{2,12}-S[0-9]{2}$"
+        },
+        "order": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "actions": {
+          "type": "array",
+          "description": "実施順に並べた具体的な動作。他の人が同じように再現できる粒度で書く。",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": { "type": "string", "minLength": 1, "maxLength": 150 }
+        },
+        "decision_criteria": {
+          "type": "array",
+          "description": "この工程で判断が必要な場面と、その基準。",
+          "maxItems": 5,
+          "items": { "type": "string", "minLength": 1, "maxLength": 150 }
+        },
+        "done_criterion": {
+          "type": "string",
+          "description": "この工程が終わったと判定できる、観察可能な条件。",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "cautions": {
+          "type": "array",
+          "maxItems": 5,
+          "items": { "type": "string", "minLength": 1, "maxLength": 150 }
+        },
+        "ai_assist": {
+          "type": "object",
+          "description": "この工程でAIに任せる作業（任意）。業務のAIスキル化の単位になる。",
+          "additionalProperties": false,
+          "required": ["task", "input", "output", "human_check"],
+          "properties": {
+            "task": { "type": "string", "minLength": 1, "maxLength": 100 },
+            "input": { "type": "string", "minLength": 1, "maxLength": 150 },
+            "output": { "type": "string", "minLength": 1, "maxLength": 150 },
+            "human_check": {
+              "type": "string",
+              "description": "AIの出力を使う前に、人が必ず確認すること。",
+              "minLength": 1,
+              "maxLength": 150
+            }
+          }
+        }
+      }
+    }
+  }
+}
