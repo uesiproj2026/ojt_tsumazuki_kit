@@ -175,3 +175,12 @@ python -m pytest
 ## 変更管理
 
 スキーマは `schema_version: 1.0` で固定します。項目の追加が必要になっても、その場で書き換えず、変更案と事例を記録し、版を上げるかどうかをまとめて判断します。
+
+## ライセンス
+
+| 対象 | ライセンス |
+| --- | --- |
+| アプリ、ライブラリ、登録ツール、テストコード、SQLスキーマ、JSON Schema（`schema/` と `prompts/codex_reply.schema.json`） | [MIT License](LICENSE) |
+| 模擬データ・記入例（`examples/`）、プロンプト（`prompts/local_llm_system_prompt.md`、`CLAUDE.md`、および `kitlib/codex_cli.py` と `kitlib/claude_cli.py` 内のプロンプト本文）、記述マニュアル（`manual/`） | [CC BY 4.0](LICENSE-CC-BY-4.0.md) |
+
+CC BY 4.0の資料を再配布する場合は、UESIプロジェクトへのクレジット、ライセンスへのリンク、変更した場合はその旨を表示してください。利用者や導入先が登録する実データ・社内資料に、上記のライセンスによる利用許諾は及びません。
